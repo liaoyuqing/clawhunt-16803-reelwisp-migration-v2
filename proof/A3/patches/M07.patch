@@ -1,0 +1,9 @@
+--- reference/clipd.py
++++ mutant/clipd.py
+@@ -85,5 +85,5 @@
+             raise ApiError(422, "REMIX_INVALID", "source_video_id/src_start_ms/src_end_ms are required")
+         src = conn.execute("SELECT * FROM videos WHERE video_id=%s", (src_id,)).fetchone()
+-        if src is None or not can_view(conn, author_id, src):
++        if src is None:
+             raise ApiError(404, "REMIX_SOURCE_NOT_FOUND", "source video is missing or not visible")
+         if start < 0 or end <= start or end > src["duration_ms"]:

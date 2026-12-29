@@ -1,0 +1,23 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.18, pytest-8.3.4, pluggy-1.7.0 -- /usr/local/bin/python3.11
+rootdir: /tests
+collecting ... collected 12 items
+
+test_groups.py::test_g01_caption_cue_boundaries_overlap_unicode PASSED   [  8%]
+test_groups.py::test_g02_caption_revisions_immutable_and_projection PASSED [ 16%]
+test_groups.py::test_g03_remix_bounds_multisource_and_cycles PASSED      [ 25%]
+test_groups.py::test_g04_visibility_blocks_detail_feed_comments_remix PASSED [ 33%]
+test_groups.py::test_g05_reactions_follows_concurrency_and_counter_reconcile PASSED [ 41%]
+test_groups.py::test_g06_comments_tombstone_hidden_parent_and_keyset PASSED [ 50%]
+test_groups.py::test_g07_scheduled_publish_withdraw_idempotent PASSED    [ 58%]
+test_groups.py::test_g08_outbox_same_tx_kafka_redelivery_dedupe PASSED   [ 66%]
+test_groups.py::test_g09_fault_injection_all_or_nothing PASSED           [ 75%]
+test_groups.py::test_g10_legacy_mysql_backfill_resume FAILED             [ 83%]
+
+=========================== short test summary info ============================
+FAILED test_groups.py::test_g10_legacy_mysql_backfill_resume - AssertionError...
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+========================= 1 failed, 9 passed in 41.72s =========================
+
+ Container reelwisp16803-grader-run-e591c5ea12ba Creating 
+ Container reelwisp16803-grader-run-e591c5ea12ba Created 

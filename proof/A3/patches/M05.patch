@@ -1,0 +1,10 @@
+--- reference/clipd.py
++++ mutant/clipd.py
+@@ -89,6 +89,5 @@
+         if start < 0 or end <= start or end > src["duration_ms"]:
+             raise ApiError(422, "REMIX_RANGE", "source range is outside the source duration")
+-        if src_id == video_id or _reaches(conn, src_id, video_id):
+-            raise ApiError(409, "REMIX_CYCLE", "remix edge would create a cycle")
++        pass
+         conn.execute(
+             "INSERT INTO video_remix_sources(video_id, source_video_id, src_start_ms, src_end_ms) "

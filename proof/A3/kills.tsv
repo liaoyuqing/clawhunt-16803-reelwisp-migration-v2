@@ -1,0 +1,33 @@
+id	status	primary_group	killed_by	duration_s	desc
+M01	killed	G01	G01	15.33	remove caption cue overlap check
+M02	killed	G01	G01	11.52	drop cue end<=duration bound
+M03	killed	G01	G01	5.71	allow blank cue text
+M04	killed	G02	G02	7.3	allow stale caption revision
+M05	killed	G03	G03	5.94	remove remix cycle check
+M06	killed	G03	G03	21.23	drop remix end bound
+M07	killed	G03	G03	5.51	skip remix source visibility
+M08	killed	G03	G03	15.67	reverse cycle reachability direction
+M09	killed	G04	G04	16.49	ignore blocks in visibility
+M10	killed	G04	G04	7.89	ignore close-friend list
+M11	killed	G04	G03	11.72	logged-in viewer sees private videos
+M12	killed	G05	G05	10.85	duplicate like increments counter
+M13	killed	G05	G05	16.44	save increments the like counter
+M14	killed	G05	G05	24.02	duplicate unlike decrements counter
+M15	killed	G05	G05	16.5	duplicate follow increments counters
+M16	killed	G05	G05	22.46	reconcile leaves save_count untouched
+M17	killed	G06	G06	25.17	comment delete becomes hard delete
+M18	killed	G06	G06	23.01	keyset cursor uses >= (duplicates)
+M19	killed	G07	G07	37.31	scheduler republishes published videos
+M20	killed	G07	G07	20.66	scheduler re-withdraws withdrawn videos
+M21	killed	G09	G09	43.12	publish commits before outbox insert
+M22	killed	G08	G08	44.24	consumer upserts instead of deduplicating
+M23	killed	G08	G08	38.34	redelivery mints a new event id
+M24	killed	G08	G08	22.04	dispatcher never marks outbox published
+M25	killed	G12	G12	51.13	audit hash ignores previous hash
+M26	killed	G12	G12	173.62	export leaks every user's comments
+M27	killed	G12	G12	35.6	delete keeps display_name
+M28	killed	G12	G12	71.9	delete keeps comment bodies
+M29	killed	G10	G10	51.79	backfill never persists checkpoint
+M30	killed	G11	G12	37.0	verify ignores digest mismatch
+M31	killed	G11	G12	33.38	cutover ignores verify result
+M32	killed	G11	G11	68.85	rollback leaves legacy simply MySQL read-only

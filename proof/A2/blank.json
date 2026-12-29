@@ -1,0 +1,38 @@
+{
+  "app_sha256": "990a90d899494ac0de9e79266a7e777445d73c95c0d99c03d968efa46fd23f92bd62a9fa66a2c03f1885aee7aba2c85b6f70083bc837238ccf9d11c6b2061382d03bddda371be31653e58036a2e6d5397db842e1f80c64d4a4822dd76888cf15bd98890067638fdefbc463c46cc5a24634ed916540419225c710128a7d7e1bf6",
+  "duration_s": 89.48,
+  "failed_groups": [
+    "G01",
+    "G02",
+    "G03",
+    "G04",
+    "G05",
+    "G06",
+    "G07",
+    "G08",
+    "G09",
+    "G10",
+    "G11",
+    "G12"
+  ],
+  "finished_at_utc": "2026-12-29T14:47:30Z",
+  "groups": {
+    "G01": "FAILED",
+    "G02": "FAILED",
+    "G03": "FAILED",
+    "G04": "FAILED",
+    "G05": "FAILED",
+    "G06": "FAILED",
+    "G07": "FAILED",
+    "G08": "FAILED",
+    "G09": "FAILED",
+    "G10": "FAILED",
+    "G11": "FAILED",
+    "G12": "FAILED"
+  },
+  "kind": "blank",
+  "passed": 0,
+  "returncode": 1,
+  "started_at_utc": "2026-12-29T14:46:01Z",
+  "total": 12
+}

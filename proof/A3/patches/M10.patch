@@ -1,0 +1,15 @@
+--- reference/common.py
++++ mutant/common.py
+@@ -166,11 +166,5 @@
+         if video["visibility"] == "private":
+             return False
+-        if video["visibility"] == "close":
+-            row = conn.execute(
+-                "SELECT 1 FROM close_friends WHERE owner_id=%s AND friend_id=%s",
+-                (author["user_id"], viewer_id),
+-            ).fetchone()
+-            if not row:
+-                return False
++        pass
+         if video["visibility"] == "followers":
+             row = conn.execute(

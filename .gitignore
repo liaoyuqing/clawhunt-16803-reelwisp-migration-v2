@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+gates/_build_ref/
+gates/_build_blank/
+gates/_build_mut/
+gates/_build_trial/
+gates/_override*.yaml
+audit/_build_trial/
+audit/__pycache__/
+gates/__pycache__/
+.pytest_cache/

@@ -1,0 +1,198 @@
+# ReelWisp real stack: MySQL 8.0 (legacy) + Node/Express legacy site + PostgreSQL 18
+# + Kafka 3.9 (KRaft) + Python/FastAPI clipd/threadd/feedd. Internal network only.
+name: reelwisp16803
+x-app-env: &app_env
+  PG_HOST: postgres
+  PG_PORT: "5432"
+  PG_DB: reelwisp
+  PG_USER: reelwisp
+  PG_PASSWORD: reelwisp_pw
+  KAFKA_BOOTSTRAP: kafka:9092
+  KAFKA_TOPIC: reelwisp-events
+  TZ: UTC
+services:
+  mysql:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: reelwisp_legacy_pw
+      MYSQL_DATABASE: reelwisp_legacy
+      TZ: UTC
+    command: ["--default-authentication-plugin=mysql_native_password", "--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci"]
+    volumes:
+      - ./sql/mysql_schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+      - ./sql/mysql_seed.sql:/docker-entrypoint-initdb.d/02_seed.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 40
+    ports:
+      - "13306:3306"
+    networks: [reelwisp_net]
+
+  postgres:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: reelwisp
+      POSTGRES_PASSWORD: reelwisp_pw
+      POSTGRES_DB: reelwisp
+      TZ: UTC
+      PGTZ: UTC
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U reelwisp -d reelwisp"]
+      interval: 4s
+      timeout: 5s
+      retries: 40
+    ports:
+      - "15432:5432"
+    networks: [reelwisp_net]
+
+  kafka:
+    image: kithbloom/kafka39:1.0.0
+    hostname: kafka
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'exec 3<>/dev/tcp/127.0.0.1/9092'"]
+      interval: 5s
+      timeout: 5s
+      retries: 40
+      start_period: 10s
+    networks: [reelwisp_net]
+
+  legacy:
+    build:
+      context: ./legacy
+    image: reelwisp-legacy:16803
+    environment:
+      MYSQL_HOST: mysql
+      MYSQL_PORT: "3306"
+      MYSQL_DATABASE: reelwisp_legacy
+      MYSQL_USER: root
+      MYSQL_PASSWORD: reelwisp_legacy_pw
+      TZ: UTC
+    depends_on:
+      mysql:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('http').get('http://127.0.0.1:8080/legacy/v1/ping',r=>process.exit(r.statusCode===200?0:1)).on('error',()=>process.exit(1))"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    networks: [reelwisp_net]
+
+  dbinit:
+    build:
+      context: .
+      dockerfile: app.Dockerfile
+    image: reelwisp-app:16803
+    command: ["python", "-m", "app.initdb"]
+    environment: *app_env
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: "no"
+    networks: [reelwisp_net]
+
+  clipd:
+    image: reelwisp-app:16803
+    command: ["uvicorn", "app.clipd:app", "--host", "0.0.0.0", "--port", "8001"]
+    environment: *app_env
+    volumes:
+      - ./app:/srv/app:ro
+      - ./ops:/srv/ops:ro
+    depends_on:
+      dbinit:
+        condition: service_completed_successfully
+      kafka:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket;socket.create_connection(('127.0.0.1',8001),2)"]
+      interval: 3s
+      timeout: 5s
+      retries: 40
+    ports:
+      - "18081:8001"
+    networks: [reelwisp_net]
+
+  threadd:
+    image: reelwisp-app:16803
+    command: ["uvicorn", "app.threadd:app", "--host", "0.0.0.0", "--port", "8002"]
+    environment: *app_env
+    volumes:
+      - ./app:/srv/app:ro
+    depends_on:
+      dbinit:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket;socket.create_connection(('127.0.0.1',8002),2)"]
+      interval: 3s
+      timeout: 5s
+      retries: 40
+    ports:
+      - "18082:8002"
+    networks: [reelwisp_net]
+
+  feedd:
+    image: reelwisp-app:16803
+    command: ["uvicorn", "app.feedd:app", "--host", "0.0.0.0", "--port", "8003"]
+    environment:
+      <<: *app_env
+      MYSQL_HOST: mysql
+      MYSQL_PORT: "3306"
+      MYSQL_DB: reelwisp_legacy
+      MYSQL_USER: root
+      MYSQL_PASSWORD: reelwisp_legacy_pw
+    volumes:
+      - ./app:/srv/app:ro
+    depends_on:
+      dbinit:
+        condition: service_completed_successfully
+      mysql:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket;socket.create_connection(('127.0.0.1',8003),2)"]
+      interval: 3s
+      timeout: 5s
+      retries: 40
+    ports:
+      - "18083:8003"
+    networks: [reelwisp_net]
+
+  grader:
+    build:
+      context: .
+      dockerfile: grader.Dockerfile
+    image: reelwisp-grader:16803
+    profiles: ["test"]
+    working_dir: /tests
+    volumes:
+      - ../tests:/tests:ro
+    environment:
+      CLIPD_URL: http://clipd:8001
+      THREADD_URL: http://threadd:8002
+      FEEDD_URL: http://feedd:8003
+      LEGACY_URL: http://legacy:8080
+      PG_HOST: postgres
+      PG_PORT: "5432"
+      PG_DB: reelwisp
+      PG_USER: reelwisp
+      PG_PASSWORD: reelwisp_pw
+      MYSQL_HOST: mysql
+      MYSQL_PORT: "3306"
+      MYSQL_DB: reelwisp_legacy
+      MYSQL_USER: root
+      MYSQL_PASSWORD: reelwisp_legacy_pw
+      TEST_EXPECTED: /tests/expected.json
+      TZ: UTC
+    depends_on:
+      clipd:
+        condition: service_healthy
+      threadd:
+        condition: service_healthy
+      feedd:
+        condition: service_healthy
+      legacy:
+        condition: service_healthy
+    networks: [reelwisp_net]
+networks:
+  reelwisp_net:
+    internal: true

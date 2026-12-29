@@ -1,0 +1,90 @@
+#!/usr/bin/env python3
+"""AC3 gate: each of the 32 single-point mutations must be killed by the grading suite."""
+import difflib
+import json
+import os
+import sys
+import time
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import patchlib
+import stacklib as S
+
+
+def main():
+    mutants, by_id, _ = patchlib.load_defs()
+    pickle_dir = os.path.join(S.HERE, "_build_mut")
+    os.makedirs(os.path.dirname(S.ensure_proof("A3", "summary.json")), exist_ok=True)
+    logs_dir = os.path.join(S.PROOF, "A3", "logs")
+    patches_dir = os.path.join(S.PROOF, "A3", "patches")
+    os.makedirs(logs_dir, exist_ok=True)
+    os.makedirs(patches_dir, exist_ok=True)
+    app = S.build_app("mut")
+    override = S.write_override(app, "_override_mut.yaml")
+    S.reset_stack(override=override)
+    rows, killed, survived, timeouts = [], 0, 0, 0
+    t_all = time.time()
+    for m in mutants:
+        patchlib.copy_app(S.SOLUTION, app)
+        patchlib.apply_ids(app, [m["id"]], by_id)
+        diff = []
+        sp = os.path.join(S.SOLUTION, m["file"])
+        mp = os.path.join(app, m["file"])
+        with open(sp, "r", encoding="utf-8") as fh:
+            a = fh.readlines()
+        with open(mp, "r", encoding="utf-8") as fh:
+            b = fh.readlines()
+        diff = list(difflib.unified_diff(a, b, fromfile="reference/" + m["file"], tofile="mutant/" + m["file"], n=2))
+        with open(os.path.join(patches_dir, m["id"] + ".patch"), "w", encoding="utf-8", newline="\n") as fh:
+            fh.writelines(diff)
+        S.restart_app(override=override)
+        t0 = time.time()
+        status = "killed"
+        killed_by = []
+        rc = None
+        out = ""
+        try:
+            res = S.run_suite(override=override, fail_fast=True, timeout=240)
+            rc = res["returncode"]
+            out = res["output"]
+            if rc != 0 and res["failed_groups"]:
+                killed += 1
+                killed_by = res["failed_groups"]
+                status = "killed"
+            elif rc != 0:
+                status = "killed"
+                killed += 1
+                killed_by = ["unknown"]
+            else:
+                survived += 1
+                status = "survived"
+        except Exception as exc:
+            timeouts += 1
+            status = "timeout"
+            out = str(exc)
+        dur = round(time.time() - t0, 2)
+        with open(os.path.join(logs_dir, m["id"] + ".log"), "w", encoding="utf-8", newline="\n") as fh:
+            fh.write(out[-20000:])
+        rows.append({"id": m["id"], "group": m["group"], "file": m["file"], "desc": m["desc"],
+                     "status": status, "killed_by": killed_by, "returncode": rc, "duration_s": dur})
+        print("%s %s %s %s" % (m["id"], status, m["group"], ",".join(killed_by)), flush=True)
+    total_s = round(time.time() - t_all, 2)
+    valid = len(mutants)
+    ok = killed == valid and survived == 0 and timeouts == 0
+    summary = {"checked_at_utc": S.utcnow(), "valid": valid, "killed": killed, "survived": survived,
+               "timeouts": timeouts, "total_duration_s": total_s, "rows": rows,
+               "suite_sha256": S.sha256_file(os.path.join(S.TESTS, "test_groups.py")),
+               "solution_sha256": {name: S.sha256_file(os.path.join(S.SOLUTION, name)) for name in sorted(os.listdir(S.SOLUTION)) if name.endswith(".py")}}
+    with open(S.ensure_proof("A3", "summary.json"), "w", encoding="utf-8", newline="\n") as fh:
+        json.dump(summary, fh, indent=2, sort_keys=True)
+        fh.write("\n")
+    with open(S.ensure_proof("A3", "kills.tsv"), "w", encoding="utf-8", newline="\n") as fh:
+        fh.write("id\tstatus\tprimary_group\tkilled_by\tduration_s\tdesc\n")
+        for r in rows:
+            fh.write("%s\t%s\t%s\t%s\t%s\t%s\n" % (r["id"], r["status"], r["group"], ",".join(r["killed_by"]), r["duration_s"], r["desc"]))
+    print("MUTANTS valid=%d killed=%d survived=%d timeouts=%d" % (valid, killed, survived, timeouts))
+    return 0 if ok else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

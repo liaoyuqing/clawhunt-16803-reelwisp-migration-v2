@@ -1,0 +1,9 @@
+--- reference/threadd.py
++++ mutant/threadd.py
+@@ -271,5 +271,5 @@
+         if comment["deleted_at"] is not None:
+             return {"comment_id": comment_id, "tombstone": True, "already": True}
+-        conn.execute("UPDATE comments SET body=NULL, deleted_at=now() WHERE comment_id=%s", (comment_id,))
++        conn.execute("DELETE FROM comments WHERE comment_id=%s", (comment_id,))
+         conn.execute(
+             "UPDATE video_counters SET comment_count=GREATEST(comment_count-1,0) WHERE video_id=%s",

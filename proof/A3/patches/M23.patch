@@ -1,0 +1,9 @@
+--- reference/clipd.py
++++ mutant/clipd.py
+@@ -478,5 +478,5 @@
+     try:
+         producer = _producer()
+-        producer.produce(KAFKA_TOPIC, key=row["event_id"].encode(), value=_message(row).encode("utf-8"))
++        producer.produce(KAFKA_TOPIC, key=row["event_id"].encode(), value=_message(row).replace(row["event_id"], row["event_id"] + "-dup").encode("utf-8"))
+         ok = producer.flush(15) == 0
+     except Exception:

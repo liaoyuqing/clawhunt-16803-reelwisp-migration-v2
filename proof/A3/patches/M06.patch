@@ -1,0 +1,9 @@
+--- reference/clipd.py
++++ mutant/clipd.py
+@@ -87,5 +87,5 @@
+         if src is None or not can_view(conn, author_id, src):
+             raise ApiError(404, "REMIX_SOURCE_NOT_FOUND", "source video is missing or not visible")
+-        if start < 0 or end <= start or end > src["duration_ms"]:
++        if start < 0 or end <= start:
+             raise ApiError(422, "REMIX_RANGE", "source range is outside the source duration")
+         if src_id == video_id or _reaches(conn, src_id, video_id):

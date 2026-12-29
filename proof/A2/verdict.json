@@ -1,0 +1,19 @@
+{
+  "blank": {
+    "passed": 0,
+    "returncode": 1,
+    "total": 12
+  },
+  "checked_at_utc": "2026-12-29T14:47:30Z",
+  "checks": {
+    "blank_ok": true,
+    "oracle_ok": true
+  },
+  "oracle": {
+    "passed": 12,
+    "returncode": 0,
+    "total": 12
+  },
+  "suite_sha256": "392bd90bd3942c8cf4a7022c25ecc28b1a08eb686b3a94f3b7c4f4ae568bca90",
+  "verdict": "pass"
+}

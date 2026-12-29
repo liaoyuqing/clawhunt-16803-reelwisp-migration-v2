@@ -1,0 +1,12 @@
+--- reference/migrator.py
++++ mutant/migrator.py
+@@ -288,8 +288,5 @@
+                     batches += 1
+                     complete = len(rows) < batch_size
+-                    conn.execute(
+-                        "UPDATE migration_checkpoints SET last_key=%s, rows_done=%s, done=%s, updated_at=now() WHERE name=%s",
+-                        (last_key, cp["rows_done"], complete, entity),
+-                    )
++                    pass
+                     if complete:
+                         break

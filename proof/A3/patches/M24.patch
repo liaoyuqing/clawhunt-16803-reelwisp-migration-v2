@@ -1,0 +1,11 @@
+--- reference/clipd.py
++++ mutant/clipd.py
+@@ -458,7 +458,5 @@
+             if ok:
+                 sent += 1
+-                conn.execute(
+-                    "UPDATE outbox SET published_at=now(), attempts=attempts+1 WHERE event_id=%s", (row["event_id"],)
+-                )
++                conn.execute("UPDATE outbox SET attempts=attempts+1 WHERE event_id=%s", (row["event_id"],))
+             else:
+                 failed += 1

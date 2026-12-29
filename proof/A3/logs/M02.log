@@ -1,0 +1,14 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.18, pytest-8.3.4, pluggy-1.7.0 -- /usr/local/bin/python3.11
+rootdir: /tests
+collecting ... collected 12 items
+
+test_groups.py::test_g01_caption_cue_boundaries_overlap_unicode FAILED   [  8%]
+
+=========================== short test summary info ============================
+FAILED test_groups.py::test_g01_caption_cue_boundaries_overlap_unicode - Asse...
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+============================== 1 failed in 1.40s ===============================
+
+ Container reelwisp16803-grader-run-47c0315478b1 Creating 
+ Container reelwisp16803-grader-run-47c0315478b1 Created 

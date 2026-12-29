@@ -1,0 +1,231 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-29T12:00:00Z",
+    "tools": [
+      {
+        "name": "reelwisp-sbom",
+        "version": "1.0"
+      }
+    ],
+    "component": {
+      "type": "application",
+      "bom-ref": "reelwisp-16803",
+      "name": "reelwisp-harbor-16803",
+      "version": "1.0.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "type": "application",
+      "bom-ref": "reelwisp-first-party",
+      "name": "ReelWisp first-party content (task, seed, legacy app, reference services, tests, mutations, gates, audit, docs)",
+      "version": "1.0.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "description": "Original synthetic benchmark content authored for delivery 16803"
+    },
+    {
+      "type": "container",
+      "name": "python:3.11-slim",
+      "version": "3.11",
+      "licenses": [
+        {
+          "license": {
+            "id": "PSF-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:docker/python@3.11-slim"
+    },
+    {
+      "type": "container",
+      "name": "node:18-bookworm-slim",
+      "version": "18-bookworm-slim",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:docker/node@18-bookworm-slim"
+    },
+    {
+      "type": "container",
+      "name": "mysql:8.0",
+      "version": "8.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "GPL-2.0-only"
+          }
+        }
+      ],
+      "purl": "pkg:docker/mysql@8.0"
+    },
+    {
+      "type": "container",
+      "name": "postgres:18-alpine",
+      "version": "18-alpine",
+      "licenses": [
+        {
+          "license": {
+            "id": "PostgreSQL"
+          }
+        }
+      ],
+      "purl": "pkg:docker/postgres@18-alpine"
+    },
+    {
+      "type": "container",
+      "name": "kithbloom/kafka39:1.0.0",
+      "version": "1.0.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:docker/kithbloom/kafka39@1.0.0"
+    },
+    {
+      "type": "library",
+      "name": "fastapi",
+      "version": "0.115.6",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/fastapi@0.115.6"
+    },
+    {
+      "type": "library",
+      "name": "uvicorn",
+      "version": "0.34.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/uvicorn@0.34.0"
+    },
+    {
+      "type": "library",
+      "name": "psycopg",
+      "version": "3.2.3",
+      "licenses": [
+        {
+          "license": {
+            "id": "LGPL-3.0-only"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/psycopg@3.2.3"
+    },
+    {
+      "type": "library",
+      "name": "PyMySQL",
+      "version": "1.1.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/PyMySQL@1.1.1"
+    },
+    {
+      "type": "library",
+      "name": "confluent-kafka",
+      "version": "2.6.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/confluent-kafka@2.6.1"
+    },
+    {
+      "type": "library",
+      "name": "pytest",
+      "version": "8.3.4",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/pytest@8.3.4"
+    },
+    {
+      "type": "library",
+      "name": "requests",
+      "version": "2.32.3",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/requests@2.32.3"
+    },
+    {
+      "type": "library",
+      "name": "express",
+      "version": "4.21.2",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/express@4.21.2"
+    },
+    {
+      "type": "library",
+      "name": "mysql2",
+      "version": "3.11.5",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/mysql2@3.11.5"
+    }
+  ],
+  "dependencies": [],
+  "compositions": [
+    {
+      "aggregate": "complete"
+    }
+  ]
+}

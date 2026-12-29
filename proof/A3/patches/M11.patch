@@ -1,0 +1,9 @@
+--- reference/common.py
++++ mutant/common.py
+@@ -164,5 +164,5 @@
+             return False
+     else:
+-        if video["visibility"] == "private":
++        if video["visibility"] == "private" and viewer_id is None:
+             return False
+         if video["visibility"] == "close":

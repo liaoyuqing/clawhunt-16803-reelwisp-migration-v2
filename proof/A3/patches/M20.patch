@@ -1,0 +1,9 @@
+--- reference/clipd.py
++++ mutant/clipd.py
+@@ -372,5 +372,5 @@
+             published.append(v["video_id"])
+         rows = conn.execute(
+-            "SELECT * FROM videos WHERE status='published' AND withdraw_at IS NOT NULL AND withdraw_at <= %s "
++            "SELECT * FROM videos WHERE status IN ('published','withdrawn') AND withdraw_at IS NOT NULL AND withdraw_at <= %s "
+             "ORDER BY video_id FOR UPDATE SKIP LOCKED",
+             (now,),

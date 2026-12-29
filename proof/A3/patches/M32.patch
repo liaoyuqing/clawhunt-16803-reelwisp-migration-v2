@@ -1,0 +1,9 @@
+--- reference/migrator.py
++++ mutant/migrator.py
+@@ -524,5 +524,5 @@
+     try:
+         cur = my.cursor()
+-        cur.execute("UPDATE legacy_state SET read_only=0 WHERE id=1")
++        cur.execute("UPDATE legacy_state SET read_only=1 WHERE id=1")
+         my.commit()
+     finally:

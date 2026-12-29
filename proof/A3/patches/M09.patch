@@ -1,0 +1,14 @@
+--- reference/common.py
++++ mutant/common.py
+@@ -180,10 +180,4 @@
+             if not row:
+                 return False
+-        blocked = conn.execute(
+-            "SELECT 1 FROM blocks WHERE (blocker_id=%s AND blocked_id=%s) "
+-            "OR (blocker_id=%s AND blocked_id=%s)",
+-            (viewer_id, author["user_id"], author["user_id"], viewer_id),
+-        ).fetchone()
+-        if blocked:
+-            return False
++        pass
+     return True

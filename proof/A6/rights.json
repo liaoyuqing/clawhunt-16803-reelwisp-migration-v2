@@ -1,0 +1,57 @@
+{
+  "ai_train": "allow",
+  "checked_at_utc": "2026-12-29T14:49:06Z",
+  "email_hits": [],
+  "errors": [],
+  "files_scanned": 63,
+  "finished_at_utc": "2026-12-29T14:49:06Z",
+  "license": "Apache-2.0",
+  "node_deps": [
+    "express",
+    "mysql2"
+  ],
+  "ok": true,
+  "python_files_parsed": 56,
+  "python_imports_nonstdlib": [
+    "confluent_kafka",
+    "fastapi",
+    "patchlib",
+    "psycopg",
+    "pymysql",
+    "requests",
+    "stacklib"
+  ],
+  "python_imports_unknown": [],
+  "sbom_ok": true,
+  "secret_hits": [],
+  "seed_expected": {
+    "backfill_rows": {
+      "blocks": 10,
+      "captions": 83,
+      "comments": 133,
+      "follows": 155,
+      "likes": 403,
+      "users": 30,
+      "videos": 92
+    },
+    "blocks": 10,
+    "captions_quarantine": 3,
+    "captions_rows": 80,
+    "captions_versions": 40,
+    "comments": 130,
+    "comments_quarantine": 3,
+    "follows": 150,
+    "follows_quarantine": 5,
+    "likes": 400,
+    "likes_quarantine": 3,
+    "seed": 16803,
+    "users": 30,
+    "videos": 90,
+    "videos_quarantine": 2
+  },
+  "seed_insert_rows": 927,
+  "started_at_utc": "2026-12-29T14:49:02Z",
+  "synthetic": "all",
+  "third_party_checked": 14,
+  "unknown": 0
+}

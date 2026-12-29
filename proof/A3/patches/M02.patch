@@ -1,0 +1,9 @@
+--- reference/clipd.py
++++ mutant/clipd.py
+@@ -120,5 +120,5 @@
+         if not isinstance(text, str) or not text.strip():
+             raise ApiError(422, "CAPTION_TEXT", "cue text must be a non-empty string")
+-        if start < 0 or end <= start or end > duration_ms:
++        if start < 0 or end <= start:
+             raise ApiError(422, "CAPTION_RANGE", "cue is outside [0, duration_ms] or has non-positive length")
+         parsed.append({"start_ms": start, "end_ms": end, "text": text})

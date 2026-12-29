@@ -1,0 +1,405 @@
+{
+  "checked_at_utc": "2026-12-29T13:56:45Z",
+  "killed": 32,
+  "rows": [
+    {
+      "desc": "remove caption cue overlap check",
+      "duration_s": 15.33,
+      "file": "clipd.py",
+      "group": "G01",
+      "id": "M01",
+      "killed_by": [
+        "G01"
+      ],
+      "returncode": 1,
+      "status": "killed"
+    },
+    {
+      "desc": "drop cue end<=duration bound",
+      "duration_s": 11.52,
+      "file": "clipd.py",
+      "group": "G01",
+      "id": "M02",
+      "killed_by": [
+        "G01"
+      ],
+      "returncode": 1,
+      "status": "killed"
+    },
+    {
+      "desc": "allow blank cue text",
+      "duration_s": 5.71,
+      "file": "clipd.py",
+      "group": "G01",
+      "id": "M03",
+      "killed_by": [
+        "G01"
+      ],
+      "returncode": 1,
+      "status": "killed"
+    },
+    {
+      "desc": "allow stale caption revision",
+      "duration_s": 7.3,
+      "file": "clipd.py",
+      "group": "G02",
+      "id": "M04",
+      "killed_by": [
+        "G02"
+      ],
+      "returncode": 1,
+      "status": "killed"
+    },
+    {
+      "desc": "remove remix cycle check",
+      "duration_s": 5.94,
+      "file": "clipd.py",
+      "group": "G03",
+      "id": "M05",
+      "killed_by": [
+        "G03"
+      ],
+      "returncode": 1,
+      "status": "killed"
+    },
+    {
+      "desc": "drop remix end bound",
+      "duration_s": 21.23,
+      "file": "clipd.py",
+      "group": "G03",
+      "id": "M06",
+      "killed_by": [
+        "G03"
+      ],
+      "returncode": 1,
+      "status": "killed"
+    },
+    {
+      "desc": "skip remix source visibility",
+      "duration_s": 5.51,
+      "file": "clipd.py",
+      "group": "G03",
+      "id": "M07",
+      "killed_by": [
+        "G03"
+      ],
+      "returncode": 1,
+      "status": "killed"
+    },
+    {
+      "desc": "reverse cycle reachability direction",
+      "duration_s": 15.67,
+      "file": "clipd.py",
+      "group": "G03",
+      "id": "M08",
+      "killed_by": [
+        "G03"
+      ],
+      "returncode": 1,
+      "status": "killed"
+    },
+    {
+      "desc": "ignore blocks in visibility",
+      "duration_s": 16.49,
+      "file": "common.py",
+      "group": "G04",
+      "id": "M09",
+      "killed_by": [
+        "G04"
+      ],
+      "returncode": 1,
+      "status": "killed"
+    },
+    {
+      "desc": "ignore close-friend list",
+      "duration_s": 7.89,
+      "file": "common.py",
+      "group": "G04",
+      "id": "M10",
+      "killed_by": [
+        "G04"
+      ],
+      "returncode": 1,
+      "status": "killed"
+    },
+    {
+      "desc": "logged-in viewer sees private videos",
+      "duration_s": 11.72,
+      "file": "common.py",
+      "group": "G04",
+      "id": "M11",
+      "killed_by": [
+        "G03"
+      ],
+      "returncode": 1,
+      "status": "killed"
+    },
+    {
+      "desc": "duplicate like increments counter",
+      "duration_s": 10.85,
+      "file": "threadd.py",
+      "group": "G05",
+      "id": "M12",
+      "killed_by": [
+        "G05"
+      ],
+      "returncode": 1,
+      "status": "killed"
+    },
+    {
+      "desc": "save increments the like counter",
+      "duration_s": 16.44,
+      "file": "threadd.py",
+      "group": "G05",
+      "id": "M13",
+      "killed_by": [
+        "G05"
+      ],
+      "returncode": 1,
+      "status": "killed"
+    },
+    {
+      "desc": "duplicate unlike decrements counter",
+      "duration_s": 24.02,
+      "file": "threadd.py",
+      "group": "G05",
+      "id": "M14",
+      "killed_by": [
+        "G05"
+      ],
+      "returncode": 1,
+      "status": "killed"
+    },
+    {
+      "desc": "duplicate follow increments counters",
+      "duration_s": 16.5,
+      "file": "threadd.py",
+      "group": "G05",
+      "id": "M15",
+      "killed_by": [
+        "G05"
+      ],
+      "returncode": 1,
+      "status": "killed"
+    },
+    {
+      "desc": "reconcile leaves save_count untouched",
+      "duration_s": 22.46,
+      "file": "threadd.py",
+      "group": "G05",
+      "id": "M16",
+      "killed_by": [
+        "G05"
+      ],
+      "returncode": 1,
+      "status": "killed"
+    },
+    {
+      "desc": "comment delete becomes hard delete",
+      "duration_s": 25.17,
+      "file": "threadd.py",
+      "group": "G06",
+      "id": "M17",
+      "killed_by": [
+        "G06"
+      ],
+      "returncode": 1,
+      "status": "killed"
+    },
+    {
+      "desc": "keyset cursor uses >= (duplicates)",
+      "duration_s": 23.01,
+      "file": "threadd.py",
+      "group": "G06",
+      "id": "M18",
+      "killed_by": [
+        "G06"
+      ],
+      "returncode": 1,
+      "status": "killed"
+    },
+    {
+      "desc": "scheduler republishes published videos",
+      "duration_s": 37.31,
+      "file": "clipd.py",
+      "group": "G07",
+      "id": "M19",
+      "killed_by": [
+        "G07"
+      ],
+      "returncode": 1,
+      "status": "killed"
+    },
+    {
+      "desc": "scheduler re-withdraws withdrawn videos",
+      "duration_s": 20.66,
+      "file": "clipd.py",
+      "group": "G07",
+      "id": "M20",
+      "killed_by": [
+        "G07"
+      ],
+      "returncode": 1,
+      "status": "killed"
+    },
+    {
+      "desc": "publish commits before outbox insert",
+      "duration_s": 43.12,
+      "file": "clipd.py",
+      "group": "G09",
+      "id": "M21",
+      "killed_by": [
+        "G09"
+      ],
+      "returncode": 1,
+      "status": "killed"
+    },
+    {
+      "desc": "consumer upserts instead of deduplicating",
+      "duration_s": 44.24,
+      "file": "clipd.py",
+      "group": "G08",
+      "id": "M22",
+      "killed_by": [
+        "G08"
+      ],
+      "returncode": 1,
+      "status": "killed"
+    },
+    {
+      "desc": "redelivery mints a new event id",
+      "duration_s": 38.34,
+      "file": "clipd.py",
+      "group": "G08",
+      "id": "M23",
+      "killed_by": [
+        "G08"
+      ],
+      "returncode": 1,
+      "status": "killed"
+    },
+    {
+      "desc": "dispatcher never marks outbox published",
+      "duration_s": 22.04,
+      "file": "clipd.py",
+      "group": "G08",
+      "id": "M24",
+      "killed_by": [
+        "G08"
+      ],
+      "returncode": 1,
+      "status": "killed"
+    },
+    {
+      "desc": "audit hash ignores previous hash",
+      "duration_s": 51.13,
+      "file": "common.py",
+      "group": "G12",
+      "id": "M25",
+      "killed_by": [
+        "G12"
+      ],
+      "returncode": 1,
+      "status": "killed"
+    },
+    {
+      "desc": "export leaks every user's comments",
+      "duration_s": 173.62,
+      "file": "feedd.py",
+      "group": "G12",
+      "id": "M26",
+      "killed_by": [
+        "G12"
+      ],
+      "returncode": 1,
+      "status": "killed"
+    },
+    {
+      "desc": "delete keeps display_name",
+      "duration_s": 35.6,
+      "file": "feedd.py",
+      "group": "G12",
+      "id": "M27",
+      "killed_by": [
+        "G12"
+      ],
+      "returncode": 1,
+      "status": "killed"
+    },
+    {
+      "desc": "delete keeps comment bodies",
+      "duration_s": 71.9,
+      "file": "feedd.py",
+      "group": "G12",
+      "id": "M28",
+      "killed_by": [
+        "G12"
+      ],
+      "returncode": 1,
+      "status": "killed"
+    },
+    {
+      "desc": "backfill never persists checkpoint",
+      "duration_s": 51.79,
+      "file": "migrator.py",
+      "group": "G10",
+      "id": "M29",
+      "killed_by": [
+        "G10"
+      ],
+      "returncode": 1,
+      "status": "killed"
+    },
+    {
+      "desc": "verify ignores digest mismatch",
+      "duration_s": 37.0,
+      "file": "migrator.py",
+      "group": "G11",
+      "id": "M30",
+      "killed_by": [
+        "G12"
+      ],
+      "returncode": 1,
+      "status": "killed"
+    },
+    {
+      "desc": "cutover ignores verify result",
+      "duration_s": 33.38,
+      "file": "migrator.py",
+      "group": "G11",
+      "id": "M31",
+      "killed_by": [
+        "G12"
+      ],
+      "returncode": 1,
+      "status": "killed"
+    },
+    {
+      "desc": "rollback leaves legacy simply MySQL read-only",
+      "duration_s": 68.85,
+      "file": "migrator.py",
+      "group": "G11",
+      "id": "M32",
+      "killed_by": [
+        "G11"
+      ],
+      "returncode": 1,
+      "status": "killed"
+    }
+  ],
+  "solution_sha256": {
+    "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "clipd.py": "bf4d49e9095fb2490435a5921a7d7993ccdd446336c3273aa72c3e8faa17f128",
+    "common.py": "fb7f92a081694973f11257721734e1ce9b77c2d10d00b31d2316541b0c3a6c04",
+    "feedd.py": "1a71a8878dbead1251651aad33450f7e00ed044b7017373e8742e191c311583f",
+    "initdb.py": "2d1a190383b905d6e71a925a1a1ddf06e52e51b229f3c98f34ddd13890ffeefb",
+    "migrator.py": "fba1dc91164a83226e447e7e953ac68d358d4d4d0ac1da5989230440e82b2228",
+    "schema.py": "c86d88cf998bf757e18af335b85b061551b0fbcb009216d784aa2215a60deb1d",
+    "threadd.py": "d18a0c4d074c1d5150cd19f7b3a5b397581663278c1529be40fb9a2377ee2319"
+  },
+  "suite_sha256": "392bd90bd3942c8cf4a7022c25ecc28b1a08eb686b3a94f3b7c4f4ae568bca90",
+  "survived": 0,
+  "timeouts": 0,
+  "total_duration_s": 1401.13,
+  "valid": 32
+}

@@ -1,0 +1,9 @@
+--- reference/clipd.py
++++ mutant/clipd.py
+@@ -118,5 +118,5 @@
+         if not isinstance(start, int) or not isinstance(end, int) or isinstance(start, bool) or isinstance(end, bool):
+             raise ApiError(422, "CAPTION_INVALID", "start_ms/end_ms must be integers")
+-        if not isinstance(text, str) or not text.strip():
++        if not isinstance(text, str):
+             raise ApiError(422, "CAPTION_TEXT", "cue text must be a non-empty string")
+         if start < 0 or end <= start or end > duration_ms:

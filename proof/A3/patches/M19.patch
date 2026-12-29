@@ -1,0 +1,9 @@
+--- reference/clipd.py
++++ mutant/clipd.py
+@@ -359,5 +359,5 @@
+     with tx() as conn:
+         rows = conn.execute(
+-            "SELECT * FROM videos WHERE status='scheduled' AND publish_at IS NOT NULL AND publish_at <= %s "
++            "SELECT * FROM videos WHERE status IN ('scheduled','published') AND publish_at IS NOT NULL AND publish_at <= %s "
+             "ORDER BY video_id FOR UPDATE SKIP LOCKED",
+             (now,),

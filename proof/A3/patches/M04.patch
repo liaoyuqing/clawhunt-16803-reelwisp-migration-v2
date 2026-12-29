@@ -1,0 +1,9 @@
+--- reference/clipd.py
++++ mutant/clipd.py
+@@ -234,6 +234,4 @@
+         elif not isinstance(version, int) or isinstance(version, bool):
+             raise ApiError(422, "VERSION_INVALID", "version must be an integer")
+-        elif version <= current:
+-            raise ApiError(409, "STALE_REVISION", "caption revisions are immutable; version must increase")
+         elif version > current + 1:
+             raise ApiError(409, "VERSION_GAP", "caption version must be current+1")

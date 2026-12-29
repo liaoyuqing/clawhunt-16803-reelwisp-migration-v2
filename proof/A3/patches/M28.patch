@@ -1,0 +1,9 @@
+--- reference/feedd.py
++++ mutant/feedd.py
+@@ -277,5 +277,5 @@
+             "SELECT DISTINCT video_id FROM comments WHERE author_id=%s AND deleted_at IS NULL", (user_id,)
+         ).fetchall()
+-        conn.execute("UPDATE comments SET body=NULL, deleted_at=now() WHERE author_id=%s AND deleted_at IS NULL", (user_id,))
++        conn.execute("UPDATE comments SET deleted_at=now() WHERE author_id=%s AND deleted_at IS NULL", (user_id,))
+         videos = conn.execute(
+             "SELECT video_id, status FROM videos WHERE author_id=%s AND status NOT IN ('withdrawn','deleted') FOR UPDATE",

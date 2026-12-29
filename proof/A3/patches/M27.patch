@@ -1,0 +1,9 @@
+--- reference/feedd.py
++++ mutant/feedd.py
+@@ -270,5 +270,5 @@
+         new_handle = "deleted_" + sha256_hex(user_id)[:12]
+         conn.execute(
+-            "UPDATE users SET is_deleted=true, handle=%s, display_name=NULL, bio=NULL, deleted_at=now(), updated_at=now() "
++            "UPDATE users SET is_deleted=true, handle=%s, deleted_at=now(), updated_at=now() "
+             "WHERE user_id=%s",
+             (new_handle, user_id),

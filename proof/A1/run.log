@@ -1,0 +1,3 @@
+python gates/coldstart
+ENV_READY runs=3 net=off digest=stable
+EXIT=0

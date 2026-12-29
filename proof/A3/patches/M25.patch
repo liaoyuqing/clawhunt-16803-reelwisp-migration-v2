@@ -1,0 +1,9 @@
+--- reference/common.py
++++ mutant/common.py
+@@ -103,5 +103,5 @@
+         "created_at": iso(created),
+     }
+-    entry_hash = sha256_hex(prev + "|" + canonical(body))
++    entry_hash = sha256_hex(canonical(body))
+     cur = conn.execute(
+         "INSERT INTO audit_log(actor_id, action, entity_type, entity_id, detail, created_at, prev_hash, entry_hash) "

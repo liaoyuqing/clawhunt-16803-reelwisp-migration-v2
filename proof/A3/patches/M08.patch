@@ -1,0 +1,9 @@
+--- reference/clipd.py
++++ mutant/clipd.py
+@@ -89,5 +89,5 @@
+         if start < 0 or end <= start or end > src["duration_ms"]:
+             raise ApiError(422, "REMIX_RANGE", "source range is outside the source duration")
+-        if src_id == video_id or _reaches(conn, src_id, video_id):
++        if src_id == video_id or _reaches(conn, video_id, src_id):
+             raise ApiError(409, "REMIX_CYCLE", "remix edge would create a cycle")
+         conn.execute(

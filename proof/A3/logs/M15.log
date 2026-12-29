@@ -1,0 +1,18 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.18, pytest-8.3.4, pluggy-1.7.0 -- /usr/local/bin/python3.11
+rootdir: /tests
+collecting ... collected 12 items
+
+test_groups.py::test_g01_caption_cue_boundaries_overlap_unicode PASSED   [  8%]
+test_groups.py::test_g02_caption_revisions_immutable_and_projection PASSED [ 16%]
+test_groups.py::test_g03_remix_bounds_multisource_and_cycles PASSED      [ 25%]
+test_groups.py::test_g04_visibility_blocks_detail_feed_comments_remix PASSED [ 33%]
+test_groups.py::test_g05_reactions_follows_concurrency_and_counter_reconcile FAILED [ 41%]
+
+=========================== short test summary info ============================
+FAILED test_groups.py::test_g05_reactions_follows_concurrency_and_counter_reconcile
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+========================= 1 failed, 4 passed in 12.12s =========================
+
+ Container reelwisp16803-grader-run-6a5d484b0aaf Creating 
+ Container reelwisp16803-grader-run-6a5d484b0aaf Created 

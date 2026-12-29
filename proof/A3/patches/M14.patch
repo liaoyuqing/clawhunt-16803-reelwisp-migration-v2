@@ -1,0 +1,14 @@
+--- reference/threadd.py
++++ mutant/threadd.py
+@@ -208,8 +208,7 @@
+         ).fetchone()
+         column = "like_count" if kind == "like" else "save_count"
+-        if removed:
+-            conn.execute(
+-                "UPDATE video_counters SET %s = GREATEST(%s - 1, 0) WHERE video_id=%%s" % (column, column), (video_id,)
+-            )
++        conn.execute(
++            "UPDATE video_counters SET %s = GREATEST(%s - 1, 0) WHERE video_id=%%s" % (column, column), (video_id,)
++        )
+         counters = conn.execute("SELECT * FROM video_counters WHERE video_id=%s", (video_id,)).fetchone()
+     return {"removed": bool(removed), "kind": kind, "like_count": counters["like_count"], "save_count": counters["save_count"]}

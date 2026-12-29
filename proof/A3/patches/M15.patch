@@ -1,0 +1,12 @@
+--- reference/threadd.py
++++ mutant/threadd.py
+@@ -80,7 +80,6 @@
+             (actor, user_id),
+         ).fetchone()
+-        if inserted:
+-            conn.execute("UPDATE user_counters SET following_count=following_count+1 WHERE user_id=%s", (actor,))
+-            conn.execute("UPDATE user_counters SET follower_count=follower_count+1 WHERE user_id=%s", (user_id,))
++        conn.execute("UPDATE user_counters SET following_count=following_count+1 WHERE user_id=%s", (actor,))
++        conn.execute("UPDATE user_counters SET follower_count=follower_count+1 WHERE user_id=%s", (user_id,))
+         counters = conn.execute("SELECT * FROM user_counters WHERE user_id=%s", (user_id,)).fetchone()
+     return {"following": True, "created": bool(inserted), "follower_count": counters["follower_count"]}

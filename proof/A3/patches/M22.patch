@@ -1,0 +1,9 @@
+--- reference/clipd.py
++++ mutant/clipd.py
+@@ -528,5 +528,5 @@
+                 inserted = conn.execute(
+                     "INSERT INTO processed_events(event_id, consumer, event_type, aggregate_id) VALUES (%s,'projector',%s,%s) "
+-                    "ON CONFLICT (event_id) DO NOTHING RETURNING event_id",
++                    "ON CONFLICT (event_id) DO UPDATE SET processed_at=now() RETURNING event_id",
+                     (event_id, data.get("event_type", ""), data.get("aggregate_id", "")),
+                 ).fetchone()

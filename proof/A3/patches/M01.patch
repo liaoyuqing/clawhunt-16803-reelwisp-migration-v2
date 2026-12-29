@@ -1,0 +1,10 @@
+--- reference/clipd.py
++++ mutant/clipd.py
+@@ -124,7 +124,4 @@
+         parsed.append({"start_ms": start, "end_ms": end, "text": text})
+     parsed.sort(key=lambda c: (c["start_ms"], c["end_ms"]))
+-    for prev, cur in zip(parsed, parsed[1:]):
+-        if cur["start_ms"] < prev["end_ms"]:
+-            raise ApiError(422, "CAPTION_OVERLAP", "caption cues must not overlap")
+     return parsed
+ 

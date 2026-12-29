@@ -1,0 +1,174 @@
+#!/usr/bin/env python3
+"""AC6 gate: provenance, license, synthetic-data and secret scan."""
+import ast
+import json
+import os
+import re
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import stacklib as S
+
+STDLIB = set(sys.stdlib_module_names) | {"__future__"}
+PACKAGES = {"fastapi", "psycopg", "pymysql", "confluent_kafka", "pytest", "requests", "stacklib", "patchlib", "mutants", "uvicorn"}
+EXPECTED_THIRD = ["fastapi", "uvicorn", "psycopg", "pymysql", "confluent-kafka", "pytest", "requests", "express", "mysql2",
+                  "mysql:8.0", "postgres:18-alpine", "python:3.11-slim", "node:18-bookworm-slim", "kithbloom/kafka39:1.0.0"]
+SECRET_RE = re.compile(
+    r"(AKIA[0-9A-Z]{16}|" + "gh" + r"p_[A-Za-z0-9]{30,}|sk-[A-Za-z0-9]{20,}|"
+    r"-----BEGIN [A-Z ]*PRIVATE KEY-----|eyJ[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{10,})"
+)
+EMAIL_RE = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
+TEXT_EXT = {".py", ".md", ".json", ".yaml", ".yml", ".sql", ".js", ".toml", ".txt", ".sh", ".tsv", ".jsonl"}
+
+
+def walk_text():
+    for base in ("harbor", "gates", "audit", "plan"):
+        for dp, dn, fn in os.walk(os.path.join(S.ROOT, base)):
+            dn[:] = [d for d in dn if d not in ("__pycache__", "_build_ref", "_build_blank", "_build_mut")]
+            for name in fn:
+                if os.path.splitext(name)[1] in TEXT_EXT:
+                    yield os.path.join(dp, name)
+    for name in ("README.md", "LICENSE", "NOTICE", "THIRD_PARTY.md", "SBOM.json", "milestones.md"):
+        p = os.path.join(S.ROOT, name)
+        if os.path.isfile(p):
+            yield p
+
+
+def main():
+    started = S.utcnow()
+    errors = []
+    # license
+    lic = ""
+    lp = os.path.join(S.ROOT, "LICENSE")
+    if os.path.isfile(lp):
+        with open(lp, "r", encoding="utf-8") as fh:
+            lic = fh.read()
+    license_ok = "Apache License" in lic and "Version 2.0" in lic
+    ai_ok = "AI model training, evaluation, modification and redistribution" in lic
+    if not license_ok:
+        errors.append("LICENSE missing Apache-2.0 text")
+    if not ai_ok:
+        errors.append("LICENSE missing AI training/evaluation permission statement")
+    # third party
+    tp = ""
+    tpath = os.path.join(S.ROOT, "THIRD_PARTY.md")
+    if os.path.isfile(tpath):
+        with open(tpath, "r", encoding="utf-8") as fh:
+            tp = fh.read()
+    missing_tp = [x for x in EXPECTED_THIRD if x.lower() not in tp.lower()]
+    if missing_tp:
+        errors.append("THIRD_PARTY.md missing: %s" % missing_tp)
+    sbom_ok = False
+    try:
+        with open(os.path.join(S.ROOT, "SBOM.json"), "r", encoding="utf-8") as fh:
+            sbom = json.load(fh)
+        sbom_ok = sbom.get("bomFormat") == "CycloneDX" and len(sbom.get("components", [])) >= 10
+    except Exception as exc:
+        errors.append("SBOM.json invalid: %s" % exc)
+    # seed synthetic checks
+    seed_sql = os.path.join(S.ENV, "sql", "mysql_seed.sql")
+    with open(seed_sql, "r", encoding="utf-8") as fh:
+        seed_text = fh.read()
+    inserts = [l for l in seed_text.splitlines() if l.startswith("INSERT INTO ")]
+    bad_rows = []
+    for line in inserts:
+        if "legacy_state" in line:
+            continue
+        if not ("'U-L-" in line or "'V-L-" in line or "'C-L-" in line):
+            bad_rows.append(line[:80])
+    if not inserts or bad_rows:
+        errors.append("seed rows without synthetic prefix: %d" % len(bad_rows))
+    with open(os.path.join(S.ROOT, "harbor", "reelwisp", "environment", "seed", "gen_seed.py"), "r", encoding="utf-8") as fh:
+        gen = fh.read()
+    if "Random(16803)" not in gen:
+        errors.append("seed generator does not pin seed=16803")
+    exp_path = os.path.join(S.TESTS, "expected.json")
+    with open(exp_path, "r", encoding="utf-8") as fh:
+        exp = json.load(fh)
+    if exp.get("seed") != 16803:
+        errors.append("expected.json seed mismatch")
+    # secret / email scan
+    secret_hits, email_hits = [], []
+    scanned = 0
+    for path in walk_text():
+        try:
+            with open(path, "r", encoding="utf-8", errors="ignore") as fh:
+                text = fh.read()
+        except Exception:
+            continue
+        scanned += 1
+        for m in SECRET_RE.finditer(text):
+            secret_hits.append({"file": os.path.relpath(path, S.ROOT), "match": m.group(0)[:12] + "..."})
+        for m in EMAIL_RE.finditer(text):
+            email_hits.append({"file": os.path.relpath(path, S.ROOT), "match": m.group(0)})
+    if secret_hits:
+        errors.append("secret-like strings found: %d" % len(secret_hits))
+    if email_hits:
+        errors.append("email-like strings found: %d" % len(email_hits))
+    # imports
+    imports = set()
+    py_files = 0
+    for base in ("harbor/reelwisp/solution/app", "harbor/reelwisp/environment/app", "harbor/reelwisp/tests", "gates", "audit"):
+        for dp, dn, fn in os.walk(os.path.join(S.ROOT, base)):
+            dn[:] = [d for d in dn if d != "__pycache__"]
+            for name in fn:
+                if not name.endswith(".py"):
+                    continue
+                try:
+                    with open(os.path.join(dp, name), "r", encoding="utf-8") as fh:
+                        tree = ast.parse(fh.read())
+                except Exception:
+                    continue
+                py_files += 1
+                for node in ast.walk(tree):
+                    if isinstance(node, ast.Import):
+                        for a in node.names:
+                            imports.add(a.name.split(".")[0])
+                    elif isinstance(node, ast.ImportFrom):
+                        if node.level == 0 and node.module:
+                            imports.add(node.module.split(".")[0])
+    nonstdlib = sorted(i for i in imports if i not in STDLIB and i not in ("app",))
+    unknown = sorted(i for i in nonstdlib if i not in PACKAGES)
+    if unknown:
+        errors.append("python imports not declared in THIRD_PARTY/SBOM: %s" % unknown)
+    # node deps
+    with open(os.path.join(S.ENV, "legacy", "package.json"), "r", encoding="utf-8") as fh:
+        pkg = json.load(fh)
+    node_deps = sorted(pkg.get("dependencies", {}).keys())
+    if any(d not in tp for d in node_deps):
+        errors.append("node dependency missing from THIRD_PARTY.md")
+    ok = not errors
+    record = {
+        "started_at_utc": started,
+        "finished_at_utc": S.utcnow(),
+        "checked_at_utc": S.utcnow(),
+        "ok": ok,
+        "license": "Apache-2.0" if license_ok else "UNKNOWN",
+        "ai_train": "allow" if ai_ok else "deny",
+        "synthetic": "all" if not bad_rows and inserts else "partial",
+        "unknown": len(unknown),
+        "errors": errors,
+        "secret_hits": secret_hits,
+        "email_hits": email_hits,
+        "seed_insert_rows": len(inserts),
+        "seed_expected": exp,
+        "python_files_parsed": py_files,
+        "python_imports_nonstdlib": nonstdlib,
+        "python_imports_unknown": unknown,
+        "node_deps": node_deps,
+        "third_party_checked": len(EXPECTED_THIRD),
+        "sbom_ok": sbom_ok,
+        "files_scanned": scanned,
+    }
+    with open(S.ensure_proof("A6", "rights.json"), "w", encoding="utf-8", newline="\n") as fh:
+        json.dump(record, fh, indent=2, sort_keys=True)
+        fh.write("\n")
+    if ok:
+        print("RIGHTS_OK syn=all unknown=0 ai_train=yes")
+        return 0
+    print("RIGHTS_FAILED " + "; ".join(errors[:5]))
+    return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

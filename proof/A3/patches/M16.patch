@@ -1,0 +1,9 @@
+--- reference/threadd.py
++++ mutant/threadd.py
+@@ -340,5 +340,5 @@
+             "SELECT v.video_id, "
+             "COALESCE((SELECT count(*) FROM reactions r WHERE r.video_id=v.video_id AND r.kind='like'),0) AS like_count, "
+-            "COALESCE((SELECT count(*) FROM reactions r WHERE r.video_id=v.video_id AND r.kind='save'),0) AS save_count, "
++            "0 AS save_count, "
+             "COALESCE((SELECT count(*) FROM comments c WHERE c.video_id=v.video_id AND c.deleted_at IS NULL),0) AS comment_count "
+             "FROM videos v"

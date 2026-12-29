@@ -1,0 +1,9 @@
+--- reference/threadd.py
++++ mutant/threadd.py
+@@ -305,5 +305,5 @@
+         if cursor:
+             cts, cid = _decode_cursor(cursor)
+-            visible = [r for r in visible if (r["created_at"], r["comment_id"]) > (cts, cid)]
++            visible = [r for r in visible if (r["created_at"], r["comment_id"]) >= (cts, cid)]
+         page = visible[:limit]
+         has_more = len(visible) > limit

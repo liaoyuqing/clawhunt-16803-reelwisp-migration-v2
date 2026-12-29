@@ -1,0 +1,30 @@
+version = "1.0"
+
+[metadata]
+name = "reelwisp-social-content-migration"
+display_name = "ReelWisp: short-video community large-scale migration and upgrade"
+category = "backend"
+difficulty = "hard"
+domain = "social-content"
+tags = ["migration", "postgresql", "mysql", "kafka", "fastapi", "nodejs", "harbor"]
+time_estimate_hours = 24
+
+[task]
+instruction = "instruction.md"
+workspace = "environment"
+max_agent_timeout_sec = 28800
+max_test_timeout_sec = 1800
+
+[environment]
+build_timeout_sec = 1800
+cpus = 4
+memory_mb = 8192
+storage_mb = 12000
+-internet = false
+
+[verifier]
+timeout_sec = 1800
+command = "docker compose --profile test run --rm grader pytest -q /tests"
+
+[agent]
+timeout_sec = 28800

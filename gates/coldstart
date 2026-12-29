@@ -1,0 +1,56 @@
+#!/usr/bin/env python3
+"""AC1 gate: three fresh offline boots of the shipped environment, each probed from inside clipd."""
+import json
+import os
+import sys
+import time
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import stacklib as S
+
+
+def main():
+    runs = []
+    for n in range(1, 4):
+        started, t0 = S.utcnow(), time.time()
+        states = S.reset_stack()
+        probe = S.compose("exec", "-T", "clipd", "python", "/srv/ops/boot_probe.py", timeout=60)
+        line = [l for l in probe.stdout.splitlines() if l.strip().startswith("{")]
+        data = json.loads(line[-1]) if line else {"error": probe.stdout + probe.stderr, "egress_blocked": False}
+        data.update({"boot": n, "started_at_utc": started, "finished_at_utc": S.utcnow(),
+                     "duration_s": round(time.time() - t0, 2), "healthy": sorted(states)})
+        runs.append(data)
+        time.sleep(1)
+    digests = [r.get("digest") for r in runs]
+    stable = len(set(digests)) == 1 and all(digests)
+    egress_off = all(bool(r.get("egress_blocked")) for r in runs)
+    ok = stable and egress_off and all(r.get("mode") == "legacy" for r in runs)
+    images = {}
+    for name in ("mysql:8.0", "postgres:18-alpine", "kithbloom/kafka39:1.0.0", "reelwisp-app:16803",
+                 "reelwisp-legacy:16803", "reelwisp-grader:16803"):
+        images[name] = S.image_digest(name)
+    record = {
+        "checked_at_utc": S.utcnow(),
+        "boots": len(runs),
+        "egress": "off" if egress_off else "on-or-unknown",
+        "digest_stable": stable,
+        "digest": digests[0] if stable else None,
+        "mode": runs[0].get("mode") if runs else None,
+        "runs": runs,
+        "images": images,
+        "services": ["mysql", "postgres", "kafka", "legacy", "dbinit", "clipd", "threadd", "feedd"],
+        "network": "internal",
+    }
+    out = S.ensure_proof("A1", "env.json")
+    with open(out, "w", encoding="utf-8", newline="\n") as fh:
+        json.dump(record, fh, indent=2, sort_keys=True)
+        fh.write("\n")
+    if ok:
+        print("ENV_READY runs=3 net=off digest=stable")
+        return 0
+    print("ENV_FAILED runs=%d net=%s digest=%s mode=%s" % (len(runs), record["egress"], "stable" if stable else "drift", record["mode"]))
+    return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

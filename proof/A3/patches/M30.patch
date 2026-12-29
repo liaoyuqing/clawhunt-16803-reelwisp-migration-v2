@@ -1,0 +1,9 @@
+--- reference/migrator.py
++++ mutant/migrator.py
+@@ -446,5 +446,5 @@
+                 if key not in src[entity]:
+                     extra.append({"entity": entity, "key": key})
+-        ok = not mismatches and not missing and not extra
++        ok = not missing
+         result = {
+             "ok": ok,

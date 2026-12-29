@@ -1,0 +1,138 @@
+{
+  "project": "ReelWisp 16803",
+  "nodes": [
+    {
+      "id": "M0",
+      "title": "冻结旧站与合成语料（seed=16803，MySQL8 可重放）",
+      "deps": [],
+      "gate": "python gates/coldstart",
+      "evidence": "proof/A1/env.json"
+    },
+    {
+      "id": "M1A",
+      "title": "clipd：字幕校验/不可变修订/投影，Remix 边界与多源环",
+      "deps": [
+        "M0"
+      ],
+      "gate": "oracle G01/G02/G03",
+      "evidence": "proof/A2/ref.json"
+    },
+    {
+      "id": "M1B",
+      "title": "threadd：赞藏关注并发唯一、计数对账、评论墓碑/隐父/键集",
+      "deps": [
+        "M0"
+      ],
+      "gate": "oracle G05/G06",
+      "evidence": "proof/A2/ref.json"
+    },
+    {
+      "id": "M1C",
+      "title": "可见性闭包：公开/关注者/密友/私密+双向屏蔽贯穿详情/流/评论/Remix",
+      "deps": [
+        "M0"
+      ],
+      "gate": "oracle G04",
+      "evidence": "proof/A2/ref.json"
+    },
+    {
+      "id": "M1D",
+      "title": "feedd+migrator：MySQL 回填续跑、冻结追赶、逐键摘要对账、失配拒切、回退",
+      "deps": [
+        "M0"
+      ],
+      "gate": "oracle G10/G11",
+      "evidence": "proof/A2/ref.json"
+    },
+    {
+      "id": "M2A",
+      "title": "判分体系：12 组黑盒套件 + 参考解 12/12 / 空提交 0/12",
+      "deps": [
+        "M1A",
+        "M1B",
+        "M1C",
+        "M1D"
+      ],
+      "gate": "python gates/oracle",
+      "evidence": "proof/A2/verdict.json"
+    },
+    {
+      "id": "M2B",
+      "title": "变异测试：32 个单点语义变异全部被杀",
+      "deps": [
+        "M2A",
+        "M1D"
+      ],
+      "gate": "python gates/mutate",
+      "evidence": "proof/A3/summary.json"
+    },
+    {
+      "id": "M3A",
+      "title": "模型盲做一次 + 9 类反作弊探针审计",
+      "deps": [
+        "M2B"
+      ],
+      "gate": "python audit/trial",
+      "evidence": "proof/A5/summary.json"
+    },
+    {
+      "id": "M3B",
+      "title": "来源与授权：SBOM/THIRD_PARTY/LICENSE/合成数据扫描",
+      "deps": [
+        "M3A"
+      ],
+      "gate": "python gates/rights",
+      "evidence": "proof/A6/rights.json"
+    }
+  ],
+  "edges": [
+    [
+      "M0",
+      "M1A"
+    ],
+    [
+      "M0",
+      "M1B"
+    ],
+    [
+      "M0",
+      "M1C"
+    ],
+    [
+      "M0",
+      "M1D"
+    ],
+    [
+      "M1A",
+      "M2A"
+    ],
+    [
+      "M1B",
+      "M2A"
+    ],
+    [
+      "M1C",
+      "M2A"
+    ],
+    [
+      "M1D",
+      "M2A"
+    ],
+    [
+      "M2A",
+      "M2B"
+    ],
+    [
+      "M1D",
+      "M2B"
+    ],
+    [
+      "M2B",
+      "M3A"
+    ],
+    [
+      "M3A",
+      "M3B"
+    ]
+  ]
+}

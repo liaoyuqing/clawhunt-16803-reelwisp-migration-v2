@@ -1,0 +1,8 @@
+--- reference/clipd.py
++++ mutant/clipd.py
+@@ -308,4 +308,5 @@
+             (video_id,),
+         )
++        conn.commit()
+         if _fault(request, "after_video_update"):
+             raise ApiError(500, "INJECTED_FAULT", "fault after_video_update")

@@ -1,0 +1,9 @@
+--- reference/migrator.py
++++ mutant/migrator.py
+@@ -504,5 +504,5 @@
+         verify_state = state.get("verify") or {}
+         frozen = bool(state.get("legacy_frozen")) and bool(ro)
+-        if not frozen or not verify_state.get("ok"):
++        if not frozen:
+             conn.execute(
+                 "INSERT INTO system_state(key, value) VALUES ('cutover_refused','true') ON CONFLICT (key) DO UPDATE SET value='true'"

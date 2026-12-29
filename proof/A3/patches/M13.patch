@@ -1,0 +1,9 @@
+--- reference/threadd.py
++++ mutant/threadd.py
+@@ -187,5 +187,5 @@
+             (actor, video_id, kind),
+         ).fetchone()
+-        column = "like_count" if kind == "like" else "save_count"
++        column = "like_count"
+         if inserted:
+             conn.execute(
